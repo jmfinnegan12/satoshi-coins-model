@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model · When will Satoshi's coins move? · Event Neutral</title>
+<link rel="stylesheet" href="https://eventneutral.com/kit/v1/kit.css?v=3">
+<script src="https://eventneutral.com/kit/v1/theme.js"></script>
+<style>
+  #curve { max-width: 760px; margin: 14px 0 4px; }
+  #causes { max-width: 640px; margin: 10px 0 4px; }
+  .legend { font-size: 14.5px; color: var(--ink-soft); margin: 4px 0 0; }
+  table.t { border-collapse: collapse; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+  table.t th { text-align: left; font-size: 14.5px; color: var(--ink-faint); font-weight: 400; padding: 0 14px 6px 0; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 6px 14px 6px 0; vertical-align: top; }
+  table.t td.n, table.t th.n { text-align: right; }
+  table.curves td { padding: 4px 8px 4px 0; vertical-align: middle; }
+  table.curves th { white-space: nowrap; }
+  table.curves tr.cat td { padding-top: 14px; font-size: 14.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  table.curves input { width: 64px; font: inherit; font-size: 15px; text-align: right; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; }
+  .scroll { overflow-x: auto; }
+  .tree, .tree ul { list-style: none; margin: 0; padding-left: 0; }
+  .tree ul { padding-left: 22px; border-left: 1px solid var(--line); margin-left: 6px; }
+  .tree li { padding: 3px 0 3px 12px; position: relative; }
+  .tree ul > li::before { content: ""; position: absolute; left: -1px; top: 15px; width: 10px; border-top: 1px solid var(--line); }
+  .tree .how { color: var(--ink-faint); font-size: 14.5px; margin-left: 6px; }
+  .tree .feed { color: var(--ink-soft); font-size: 15px; }
+  .inputs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 40px 0 6px; }
+  .inputs-head h2 { margin: 0; }
+  .group { border-top: 1px solid var(--line); padding: 18px 0 6px; }
+  .group > .note { font-size: 15.5px; color: var(--ink-soft); margin: 2px 0 10px; }
+  .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 260px) 110px; column-gap: 20px; align-items: center; padding: 10px 0 12px; }
+  .field .name { line-height: 1.3; font-weight: 600; }
+  .group h4.cat { margin: 14px 0 0; font-size: 14.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  .field .en-num input { width: 68px; }
+  .end { margin-top: 44px; }
+  .end dl { margin: 0 0 16px 20px; }
+  .end dt { font-weight: 600; margin-top: 12px; }
+  .end dd { margin: 2px 0 0; color: var(--ink-soft); max-width: 66ch; }
+  .end ul, .end ol { margin-left: 20px; }
+  @media (max-width: 640px) {
+    .field { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+    .field .name { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap wide bar-inner">
+    <a class="brand" href="https://eventneutral.com/">Event&nbsp;Neutral</a>
+    <nav class="nav">
+      <a href="https://eventneutral.com/">Home</a>
+      <a href="https://eventneutral.com/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wide">
+    <div class="kicker">Started 2026-12-03</div>
+    <h1>When will Satoshi's coins move?</h1>
+    <nav class="wiki"><a href="../">Question</a> <a href="./" aria-current="page">Model</a></nav>
+    <p class="src"><a href="https://github.com/jmfinnegan12/satoshi-coins-model">GitHub</a> · <a href="https://github.com/jmfinnegan12/satoshi-coins-model/issues/new">suggest a change</a> · <a href="https://github.com/jmfinnegan12/satoshi-coins-model/blob/main/CONTRIBUTING.md">how to contribute</a></p>
+
+    <h2>How the model works</h2>
+    <p class="measure">One curve: the chance the coins have moved by each date, from now to 2075. Every market on the question reads off it at its own date. For the coins to move, one of three things has to happen: the owner moves them, someone steals them, or a tail event. Within each branch, every link must hold.</p>
+    <ul class="tree">
+      <li><strong>Coins move by the date</strong><span class="how">any one branch</span>
+        <ul>
+          <li><strong>Owner moves them</strong><span class="how">either one</span>
+            <ul>
+              <li class="feed">Who is Satoshi: Adam Back, Hal Finney, or someone else · who has the keys</li>
+              <li>Satoshi himself: alive · holds the keys · chooses to move
+                <ul><li>given a credible immediate threat of theft</li><li>with no threat</li></ul></li>
+              <li>Heirs or proxies: Satoshi dead or acting through them · they hold the keys · they choose to move</li>
+            </ul></li>
+          <li><strong>Theft</strong><span class="how">any one</span>
+            <ul>
+              <li>Quantum: a code-breaking machine exists · a bad actor has access · takes the coins · no freeze lands first</li>
+              <li>Ordinary computer: a method exists (brute force or a new algorithm) · a bad actor gets it · takes the coins</li>
+              <li>Keys stolen · the thief takes the coins</li>
+            </ul></li>
+          <li><strong>Tail events</strong><span class="how">any one</span>
+            <ul><li>Label error</li><li>Network agrees to move them</li><li>Software bug</li></ul></li>
+        </ul></li>
+    </ul>
+
+    <h2>Chance the coins have moved, by date</h2>
+    <div class="en-chart" id="curve"></div>
+    <p class="legend">Thin line: the owner branch alone. <span id="legend" hidden>Dashed line: the 2026-12-03 values.</span></p>
+
+    <h2>The live questions</h2>
+    <table class="t" id="markets">
+      <thead><tr><th>Venue</th><th>Question</th><th>What counts</th><th class="n">Model</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="legend">Metaculus excludes a widely known hack, so its number leaves out theft and label errors.</p>
+
+    <h2>Where it comes from</h2>
+    <div class="en-seg" id="pick" role="radiogroup" aria-label="Date"></div>
+    <div class="en-chart" id="causes"></div>
+    <p class="legend" id="legend2" hidden>Dashed lines: the 2026-12-03 values.</p>
+
+    <div class="inputs-head">
+      <h2>Inputs</h2>
+      <button class="en-btn" id="reset" type="button">Reset</button>
+    </div>
+    <div id="inputs"></div>
+
+    <div class="end">
+      <details class="en-q">
+        <summary>How I built it</summary>
+        <ol>
+          <li>The rules: Kalshi and Polymarket settle on any outflow from the wallets Arkham labels as Satoshi's, so a theft counts. Metaculus does not count a widely known hack.</li>
+          <li>Research from several angles: the on-chain record and Arkham's label, theft by quantum or ordinary computers, protocol freezes and upgrades, and whether the owner is alive, holds the keys and would move.</li>
+          <li>What needs to be true for the coins to move: moved by the owner, theft, or a tail event, each broken into the things that must all hold.</li>
+          <li>An estimate for each component by the end of 2026, then a curve for each out to 2075.</li>
+          <li>Actuarial tables for whether the candidates are alive on each date.</li>
+        </ol>
+        <p class="measure">The hardest inputs were when a code-breaking quantum machine exists and when a bad actor gets access to one.</p>
+      </details>
+      <details class="en-q">
+        <summary>Why these numbers</summary>
+        <dl>
+          <dt>Who is Satoshi: Back 30%, Finney 25%, someone else 45%</dt>
+          <dd>No credible identification. The 2026 New York Times case for Back is circumstantial and he denies it.<sup class="fn"><a href="#s5">5</a></sup></dd>
+          <dt>Alive</dt>
+          <dd>US male life table, death rates scaled down to match life expectancy for the top 1% of incomes.<sup class="fn"><a href="#s9">9</a>,<a href="#s10">10</a></sup> Back born July 1970; someone else taken as born 1975-04-05, the date on Satoshi's old profile, and 85% alive today.</dd>
+          <dt>Moves with no threat: 1% by the end of 2026, rising to 10% by 2035</dt>
+          <dd>He hasn't explicitly said that he's not moving them. He just has kind of disappeared. The narrative that he is never moving the coins has grown within the Bitcoin community, but there is no confirmation from him or any reliable source. If it hasn't happened by 2040, it becomes less likely.</dd>
+          <dt>Credible immediate threat: 3% by the end of 2026, 30% by 2035</dt>
+          <dd>The warnings are of accelerating timelines, but on a multi-year time frame: not doomed, not immediate, but accelerating the push to post-quantum encryption. If it hasn't happened by 2035, it has likely been averted by tech advances.</dd>
+          <dt>Moves given a threat: 15%</dt>
+          <dd>Given a credible immediate threat to the coins being stolen. Heirs and proxies are set equal to Satoshi, on the assumption they act in his interest.</dd>
+          <dt>Quantum machine and access</dt>
+          <dd>Rough. The machine curve needs to be sharpened with further research; access is gut.</dd>
+          <dt>Freeze lands first: 35% by 2075</dt>
+          <dd>Somewhat low, because the current proposals do not include a hard preventive freeze.<sup class="fn"><a href="#s7">7</a></sup></dd>
+          <dt>Ordinary computer: 20% each by 2075</dt>
+          <dd>Brute force maybe 30% given tech advances, but the network has an obvious, strong incentive to take preventive measures, so 20%. A new algorithm seems unlikely given our current understanding of the math, but not impossible.</dd>
+          <dt>Keys stolen and label error: flat</dt>
+          <dd>This has either happened or it will not. Kept flat for simplicity.</dd>
+          <dt>Network agrees, software bug: near zero</dt>
+          <dd>Arbitrarily moving coins would destroy the incentive structure of the network and the value that stakeholders want to preserve. The base rate for a bug is zero.</dd>
+        </dl>
+      </details>
+      <details class="en-q">
+        <summary>Weak points</summary>
+        <ul>
+          <li>The quantum machine and access curves are rough and carry most of the long-run number.</li>
+          <li>Moving given a threat and moving with no threat are the same for Satoshi and for heirs or proxies.</li>
+          <li>The branches are treated as independent, though a credible threat raises both theft and an owner move.</li>
+          <li>Whether Arkham's label stays as it is.</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>What would change the forecast</summary>
+        <ul>
+          <li>A demonstration of a code-breaking quantum machine, or a sharp change in expert timelines.</li>
+          <li>Activation of a post-quantum upgrade or freeze (BIP-360, BIP-361, Hourglass).</li>
+          <li>Any sign of life from Satoshi, such as a signed message.</li>
+          <li>A change to Arkham's Satoshi label.</li>
+          <li>A classical attack on Bitcoin's elliptic curve.</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>Update log</summary>
+        <ul>
+          <li>2026-12-03 · Model set. Forecast 0.7% by the end of 2026, 2.5% by the end of 2027, 7.8% by 2030, 47% by 2050, 61% by 2075.</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>Something missing? Suggest an improvement</summary>
+        <p class="measure"><a href="https://github.com/jmfinnegan12/satoshi-coins-model/issues/new">Suggest a change</a> on GitHub, or copy the <a href="https://github.com/jmfinnegan12/satoshi-coins-model">repository</a> and send your version (<a href="https://github.com/jmfinnegan12/satoshi-coins-model/blob/main/CONTRIBUTING.md">how to contribute</a>).</p>
+      </details>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li id="s1"><a href="https://assets.kalshi.com/contract_terms/SATOSHI.pdf">Kalshi. Satoshi contract terms</a>; <a href="https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026">Polymarket. Will Satoshi move any Bitcoin by...?</a>; <a href="https://www.metaculus.com/questions/3733/">Metaculus. Question 3733.</a></li>
+      <li id="s2"><a href="https://info.arkm.com/research/satoshi-nakamoto-owns-22-000-addresses">Arkham. Satoshi Nakamoto owns 22,000 addresses, 2025-02.</a></li>
+      <li id="s3"><a href="https://news.bitcoin.com/onchain-data-locks-in-satoshis-1-1m-btc-hoard-3-theories-on-why-it-never-moves/">Bitcoin.com News, 2026-06-16. On-chain data on Satoshi's 1.1M BTC.</a></li>
+      <li id="s4"><a href="https://bitbo.io/news/satoshi-era-wallets-wake-up/">Bitbo, 2026-12-03. Satoshi-era wallets wake up.</a></li>
+      <li id="s5"><a href="https://theblock.co/news/business/2026-04-08-nyt-investigation-suggests-adam-back-may-be-satoshi-nakamoto-396663">The Block, 2026-04-08. NYT investigation suggests Adam Back may be Satoshi.</a></li>
+      <li id="s6"><a href="https://arxiv.org/abs/2603.28846">Babbush et al. (Google), 2026. Securing elliptic curve cryptocurrencies against quantum vulnerabilities. PRX Quantum 7, 031001.</a></li>
+      <li id="s7"><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360</a> and <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361</a>, Bitcoin Improvement Proposals (drafts).</li>
+      <li id="s8"><a href="https://cointelegraph.com/news/satoshi-nakamoto-final-email-revisited-after-13-years">Cointelegraph. Satoshi Nakamoto's final email revisited.</a></li>
+      <li id="s9"><a href="https://www.ssa.gov/oact/STATS/table4c6.html">Social Security Administration. Actuarial life table, 2023 (2026 Trustees Report).</a></li>
+      <li id="s10"><a href="https://jamanetwork.com/journals/jama/fullarticle/2513561">Chetty et al. 2016. The association between income and life expectancy in the United States. JAMA.</a></li>
+    </ol>
+
+    <p class="muted" style="margin-top:28px">Last updated 2026-12-03</p>
+    <p class="muted">Nothing here is financial advice or a recommendation to trade.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap wide foot-inner">© 2026 Temerity Ventures LLC · <a href="mailto:info@eventneutral.com">Contact</a></div>
+</footer>
+
+<script src="https://eventneutral.com/kit/v1/vendor/d3.v7.min.js"></script>
+<script src="https://eventneutral.com/kit/v1/kit.js?v=2"></script>
+<script src="model.js?v=1"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>

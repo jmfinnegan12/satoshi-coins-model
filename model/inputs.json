@@ -1,0 +1,225 @@
+{
+ "_about": "The forecast's inputs, from Jim's workbook 'Satoshi curve inputs.xlsx' (2026-12-03). model/model.js reads this file; edit here only. Probabilities are 0-1. Curves are the chance something has happened by each date (alive rows: chance still alive on the date); the model interpolates linearly between dates.",
+ "as_of": "2026-12-03",
+ "start": "2026-12-03",
+ "dates": [
+  "2026-12-31",
+  "2027-06-30",
+  "2027-12-31",
+  "2028-12-31",
+  "2030-12-31",
+  "2035-12-31",
+  "2040-12-31",
+  "2050-12-31",
+  "2075-12-31"
+ ],
+ "fixed": {
+  "back": 0.3,
+  "finney": 0.25,
+  "keys_if_alive": 0.6,
+  "heirs_keys_if_dead": 0.1,
+  "move_given_threat": 0.15,
+  "quantum_takes": 0.9,
+  "ordinary_access": 0.65,
+  "ordinary_takes": 0.95,
+  "stolen_takes": 0.95
+ },
+ "curves": {
+  "back_alive": [
+   0.995,
+   0.9932,
+   0.9912,
+   0.987,
+   0.9778,
+   0.9479,
+   0.9073,
+   0.7719,
+   0.0498
+  ],
+  "other_alive": [
+   0.85,
+   0.8489,
+   0.8478,
+   0.8454,
+   0.84,
+   0.8222,
+   0.7966,
+   0.7145,
+   0.1119
+  ],
+  "threat": [
+   0.03,
+   0.05,
+   0.1,
+   0.15,
+   0.25,
+   0.3,
+   0.3,
+   0.3,
+   0.3
+  ],
+  "move_no_threat": [
+   0.01,
+   0.02,
+   0.04,
+   0.06,
+   0.08,
+   0.1,
+   0.1,
+   0.1,
+   0.1
+  ],
+  "machine": [
+   0.001,
+   0.01,
+   0.02,
+   0.08,
+   0.3,
+   0.6,
+   0.8,
+   0.9,
+   0.95
+  ],
+  "quantum_access": [
+   0.01,
+   0.03,
+   0.05,
+   0.075,
+   0.1,
+   0.3,
+   0.4,
+   0.65,
+   0.85
+  ],
+  "freeze_first": [
+   0.01,
+   0.015,
+   0.02,
+   0.025,
+   0.1,
+   0.2,
+   0.25,
+   0.3,
+   0.35
+  ],
+  "brute_force": [
+   1e-05,
+   0.0001,
+   0.001,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ],
+  "new_algorithm": [
+   0.0001,
+   0.0001,
+   0.001,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ],
+  "keys_stolen": [
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001,
+   0.001
+  ],
+  "label_error": [
+   1e-05,
+   1e-05,
+   1e-05,
+   1e-05,
+   1e-05,
+   1e-05,
+   1e-05,
+   1e-05,
+   1e-05
+  ],
+  "network_agrees": [
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-05,
+   1e-05,
+   1e-05
+  ],
+  "software_bug": [
+   1e-06,
+   1e-06,
+   1e-06,
+   5e-06,
+   5e-06,
+   1e-05,
+   5e-05,
+   0.0001,
+   0.001
+  ]
+ },
+ "markets": [
+  {
+   "venue": "Kalshi",
+   "name": "Before 2027",
+   "ticker": "KXSATOSHIBTCYEAR-27",
+   "date": "2026-12-31",
+   "test": "arkham"
+  },
+  {
+   "venue": "Kalshi",
+   "name": "Before 2028",
+   "ticker": "KXSATOSHIBTCYEAR-28",
+   "date": "2027-12-31",
+   "test": "arkham"
+  },
+  {
+   "venue": "Polymarket",
+   "name": "By Dec 31, 2026",
+   "date": "2026-12-31",
+   "test": "arkham"
+  },
+  {
+   "venue": "Polymarket",
+   "name": "By Jun 30, 2027",
+   "date": "2027-06-30",
+   "test": "arkham"
+  },
+  {
+   "venue": "Polymarket",
+   "name": "By Dec 31, 2027",
+   "date": "2027-12-31",
+   "test": "arkham"
+  },
+  {
+   "venue": "Metaculus",
+   "name": "Spent by Apr 5, 2075 (question 3733)",
+   "date": "2075-04-05",
+   "test": "no_hack"
+  }
+ ],
+ "check": {
+  "total_by_date": [
+   0.007287,
+   0.013002,
+   0.025439,
+   0.044242,
+   0.078379,
+   0.194314,
+   0.300922,
+   0.471195,
+   0.611052
+  ]
+ }
+}

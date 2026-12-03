@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When will Satoshi's coins move? · Event Neutral</title>
+<link rel="stylesheet" href="https://eventneutral.com/kit/v1/kit.css?v=3">
+<script src="https://eventneutral.com/kit/v1/theme.js"></script>
+<style>
+  table.t { border-collapse: collapse; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+  table.t th { text-align: left; font-size: 14.5px; color: var(--ink-faint); font-weight: 400; padding: 0 14px 6px 0; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 6px 14px 6px 0; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="https://eventneutral.com/">Event&nbsp;Neutral</a>
+    <nav class="nav">
+      <a href="https://eventneutral.com/">Home</a>
+      <a href="https://eventneutral.com/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="kicker">Started 2026-12-03</div>
+    <h1>When will Satoshi's coins move?</h1>
+    <nav class="wiki"><a href="" aria-current="page">Question</a> <a href="model/">Model</a></nav>
+    <p class="src"><a href="https://github.com/jmfinnegan12/satoshi-coins-model">GitHub</a> · <a href="https://github.com/jmfinnegan12/satoshi-coins-model/issues/new">suggest a change</a> · <a href="https://github.com/jmfinnegan12/satoshi-coins-model/blob/main/CONTRIBUTING.md">how to contribute</a></p>
+
+    <h2><a class="t" href="rules/">The question</a></h2>
+    <p class="measure">Kalshi, Polymarket and Metaculus each ask whether any of Satoshi Nakamoto's bitcoin moves by a date: from the end of 2026 to 2075. Kalshi and Polymarket settle on any outflow from the wallets Arkham labels as Satoshi's, theft included. Metaculus uses credible media reports and does not count a widely known hack. <a href="rules/">Rules →</a></p>
+
+    <h2>Current situation</h2>
+    <ul>
+      <li>Since February 2025, Arkham's Satoshi label covers about 22,000 addresses holding 1,096,354 BTC, identified by a mining pattern.<sup class="fn"><a href="#s2">2</a></sup></li>
+      <li>None of it is reported to have moved since. Every early wallet that woke up, including 13 on 2026-12-03, has been traced to other early miners.<sup class="fn"><a href="#s3">3</a>,<a href="#s4">4</a></sup></li>
+      <li>The last verified message from Satoshi is an email of April 2011.<sup class="fn"><a href="#s8">8</a></sup> Identity is unproven: a 2026 New York Times investigation pointed to Adam Back, who denies it.<sup class="fn"><a href="#s5">5</a></sup></li>
+      <li>The coins' public keys have been visible since 2009. Google estimates a large enough quantum computer could break one in under half an hour; none exists.<sup class="fn"><a href="#s6">6</a></sup></li>
+      <li>The post-quantum proposals BIP-360 and BIP-361 are drafts with no dates; none would freeze these coins before about 2031.<sup class="fn"><a href="#s7">7</a></sup></li>
+    </ul>
+
+    <h2>Framework</h2>
+    <ul>
+      <li><strong>Owner.</strong> Satoshi, or heirs or proxies, with the keys, chooses to move them: after a credible threat of theft, or without one.</li>
+      <li><strong>Theft.</strong> A quantum computer, an ordinary-computer method, or stolen keys.</li>
+      <li><strong>Tail events.</strong> A label error, the network agreeing to move them, or a software bug.</li>
+    </ul>
+
+    <h2>Dates ahead</h2>
+    <table class="t">
+      <tbody>
+        <tr><td>Dec 31, 2026</td><td>Kalshi before 2027; Polymarket by Dec 31, 2026</td></tr>
+        <tr><td>Jun 30, 2027</td><td>Polymarket by Jun 30, 2027</td></tr>
+        <tr><td>Dec 31, 2027</td><td>Kalshi before 2028; Polymarket by Dec 31, 2027</td></tr>
+        <tr><td>Apr 5, 2075</td><td>Metaculus question 3733</td></tr>
+      </tbody>
+    </table>
+
+    <p><a href="model/">Model and forecast →</a></p>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li id="s1"><a href="https://assets.kalshi.com/contract_terms/SATOSHI.pdf">Kalshi. Satoshi contract terms</a>; <a href="https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026">Polymarket. Will Satoshi move any Bitcoin by...?</a>; <a href="https://www.metaculus.com/questions/3733/">Metaculus. Question 3733.</a></li>
+      <li id="s2"><a href="https://info.arkm.com/research/satoshi-nakamoto-owns-22-000-addresses">Arkham. Satoshi Nakamoto owns 22,000 addresses, 2025-02.</a></li>
+      <li id="s3"><a href="https://news.bitcoin.com/onchain-data-locks-in-satoshis-1-1m-btc-hoard-3-theories-on-why-it-never-moves/">Bitcoin.com News, 2026-06-16. On-chain data on Satoshi's 1.1M BTC.</a></li>
+      <li id="s4"><a href="https://bitbo.io/news/satoshi-era-wallets-wake-up/">Bitbo, 2026-12-03. Satoshi-era wallets wake up.</a></li>
+      <li id="s5"><a href="https://theblock.co/news/business/2026-04-08-nyt-investigation-suggests-adam-back-may-be-satoshi-nakamoto-396663">The Block, 2026-04-08. NYT investigation suggests Adam Back may be Satoshi.</a></li>
+      <li id="s6"><a href="https://arxiv.org/abs/2603.28846">Babbush et al. (Google), 2026. Securing elliptic curve cryptocurrencies against quantum vulnerabilities. PRX Quantum 7, 031001.</a></li>
+      <li id="s7"><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">BIP-360</a> and <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki">BIP-361</a>, Bitcoin Improvement Proposals (drafts).</li>
+      <li id="s8"><a href="https://cointelegraph.com/news/satoshi-nakamoto-final-email-revisited-after-13-years">Cointelegraph. Satoshi Nakamoto's final email revisited.</a></li>
+      <li id="s9"><a href="https://www.ssa.gov/oact/STATS/table4c6.html">Social Security Administration. Actuarial life table, 2023 (2026 Trustees Report).</a></li>
+      <li id="s10"><a href="https://jamanetwork.com/journals/jama/fullarticle/2513561">Chetty et al. 2016. The association between income and life expectancy in the United States. JAMA.</a></li>
+    </ol>
+
+    <p class="muted" style="margin-top:28px">Last updated 2026-12-03</p>
+    <p class="muted">Nothing here is financial advice or a recommendation to trade.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">© 2026 Temerity Ventures LLC · <a href="mailto:info@eventneutral.com">Contact</a></div>
+</footer>
+
+</body>
+</html>
