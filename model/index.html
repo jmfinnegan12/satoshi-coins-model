@@ -17,7 +17,7 @@
   table.curves td { padding: 4px 8px 4px 0; vertical-align: middle; }
   table.curves th { white-space: nowrap; }
   table.curves tr.cat td { padding-top: 14px; font-size: 14.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
-  table.curves input { width: 64px; font: inherit; font-size: 15px; text-align: right; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; }
+  table.curves input { width: 80px; font: inherit; font-size: 15px; text-align: right; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; }
   .scroll { overflow-x: auto; }
   .tree, .tree ul { list-style: none; margin: 0; padding-left: 0; }
   .tree ul { padding-left: 22px; border-left: 1px solid var(--line); margin-left: 6px; }
@@ -109,6 +109,25 @@
     <div id="inputs"></div>
 
     <div class="end">
+      <details class="en-q" open>
+        <summary>My reasoning</summary>
+        <p class="measure">I got curious about this after overnight news, on 2026-12-02, about threats to encryption accelerated by AI, and whether such a threat could trigger Satoshi to move the coins to secure them.</p>
+        <p class="measure">The coins can be spent in three ways. It seems the most likely cause would be a hack. The other is their owner. Then there are tail risks: software bugs, some unprecedented network agreement, an error in labeling which coins are actually Satoshi's. I think these tails are negligible.</p>
+        <p class="measure"><strong>The owner.</strong> Satoshi, or heirs or proxies, would need to be alive, have access to the keys, and choose to move the coins.</p>
+        <ul>
+          <li>Who Satoshi is has been debated for as long as Bitcoin has been around. Rough ballpark: 30% Adam Back, 25% Hal Finney, 45% someone else. Finney is already dead; for the others I used basic actuarial tables over the forecast horizon.</li>
+          <li>Satoshi holds the keys: 60%, which in hindsight might be low. It could go both ways. I would be surprised if someone of this level of genius and foresight had accidentally lost the keys, but there is a credible chance they chose to get rid of them.</li>
+          <li>Then: the chance of a credible immediate threat, and the chance they move the coins with one and without one.</li>
+          <li>If Satoshi does not, heirs or proxies could hold the keys. I gave them the same chances of choosing to move as Satoshi, assuming they act in his interest. There is room for revision, but it is a reasonable starting point.</li>
+        </ul>
+        <p class="measure"><strong>Theft.</strong> Two main categories, quantum and ordinary computer, plus stolen keys.</p>
+        <ul>
+          <li>Quantum: a capability we do not have yet, a bad actor able to access it, the bad actor choosing to steal and spend the coins, and no network agreement to freeze them first.</li>
+          <li>Ordinary computer: brute force, or a new mathematical method we do not currently know.</li>
+          <li>Stolen keys: the keys could have been stolen, or could be. It might not be obvious that it was a theft, but that would be the cause.</li>
+        </ul>
+        <p class="measure">The probabilities follow the reasoning under each input in "Why these numbers".</p>
+      </details>
       <details class="en-q">
         <summary>How I built it</summary>
         <ol>
@@ -150,6 +169,7 @@
         <ul>
           <li>The quantum machine and access curves are rough and carry most of the long-run number.</li>
           <li>Moving given a threat and moving with no threat are the same for Satoshi and for heirs or proxies.</li>
+          <li>Satoshi holding the keys (60%) might be low.</li>
           <li>The branches are treated as independent, though a credible threat raises both theft and an owner move.</li>
           <li>Whether Arkham's label stays as it is.</li>
         </ul>
